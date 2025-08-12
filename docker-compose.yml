@@ -1,0 +1,12 @@
+version: '3.8'
+
+services:
+  bot:
+    build: .
+    container_name: barcode_bot
+    restart: unless-stopped
+    volumes:
+      - ./data:/app/data  # Для сохранения Excel-файлов
+    env_file:
+      - .env  # Файл с переменными окружения
+
